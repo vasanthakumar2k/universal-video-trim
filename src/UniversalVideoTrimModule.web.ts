@@ -58,6 +58,21 @@ async function loadBlob(uri: string): Promise<Blob> {
   return blob;
 }
 
+/** Object URLs created for non-blob sources, so each file is fetched and wrapped once. */
+const objectUrls = new Map<string, string>();
+
+async function localObjectUrl(uri: string): Promise<string> {
+  if (uri.startsWith('blob:')) return uri;
+  let local = objectUrls.get(uri);
+  if (!local) {
+    const blob = await loadBlob(uri);
+    local = URL.createObjectURL(blob);
+    pickedFiles.set(local, blob);
+    objectUrls.set(uri, local);
+  }
+  return local;
+}
+
 function nameFor(fileName: string | null | undefined): string {
   const base = (fileName || `trim_${Date.now()}`).replace(/[\\/:*?"<>|]/g, '_');
   return base.toLowerCase().endsWith('.mp4') ? base : `${base}.mp4`;
@@ -313,14 +328,9 @@ const UniversalVideoTrimWeb: UniversalVideoTrimModuleType = {
   },
 
   async getThumbnails(uri: string, times: number[], width: number, quality: number): Promise<Thumbnail[]> {
-    // Make sure remote URLs go through our cache (and CORS errors surface early).
-    if (!pickedFiles.has(uri) && !trimmedFiles.has(uri) && !uri.startsWith('blob:')) {
-      const blob = await loadBlob(uri);
-      const local = URL.createObjectURL(blob);
-      pickedFiles.set(local, blob);
-      return thumbnails(local, times, width, quality);
-    }
-    return thumbnails(uri, times, width, quality);
+    // Always seek inside a blob: URL. Seeking a plain http(s) URL fails on servers
+    // without range support (every thumbnail would be frame 0).
+    return thumbnails(await localObjectUrl(uri), times, width, quality);
   },
 
   pickVideo(): Promise<PickedVideo | null> {

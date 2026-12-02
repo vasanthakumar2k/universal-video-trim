@@ -126,7 +126,12 @@ function createJob<T>(
     checkCanceled: () => {
       if (canceled) throw new TrimCanceledError();
     },
-  }).finally(() => subscription?.remove());
+  })
+    .catch((e) => {
+      // Native / web engines reject with their own "canceled" error; normalize it.
+      throw canceled ? new TrimCanceledError() : e;
+    })
+    .finally(() => subscription?.remove());
 
   return {
     id,

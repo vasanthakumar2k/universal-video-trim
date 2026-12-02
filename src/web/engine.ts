@@ -236,11 +236,27 @@ async function* decodeVideo(
         while (queue.length) yield queue.shift()!;
       }
     }
-    await decoder.flush();
+    // Keep consuming frames while flushing: hardware decoders have a small frame pool, and
+    // holding every flushed frame until flush() resolves can exhaust it (GPU process crash).
+    let flushed = false;
+    let flushError: unknown = null;
+    const flushing = decoder.flush().then(
+      () => void (flushed = true),
+      (e) => {
+        flushError = e;
+        flushed = true;
+      }
+    );
+    while (!flushed || queue.length) {
+      if (queue.length) {
+        yield queue.shift()!;
+        continue;
+      }
+      if (failure) throw failure;
+      await Promise.race([flushing, new Promise((r) => setTimeout(r, 4))]);
+    }
+    if (flushError) throw flushError;
     if (failure) throw failure;
-    // Flushed frames may come out of order relative to already-yielded ones only with
-    // B-frames, and the decoder already outputs in presentation order.
-    while (queue.length) yield queue.shift()!;
   } finally {
     queue.forEach((f) => f.close());
     if (decoder.state !== 'closed') decoder.close();
