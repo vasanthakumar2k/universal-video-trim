@@ -1,0 +1,106 @@
+{
+  "name": "universal-video-trim",
+  "version": "1.0.0",
+  "description": "Zero-dependency, frame-accurate video trimmer & joiner for React Native (Android, iOS) and Web. Trim editor UI with native preview player, headless trim by timings, video URLs, merge many clips into one, picker, save to gallery, share and file utilities. Pure React Native New Architecture (TurboModule + Fabric): Media3 on Android, AVFoundation on iOS, WebCodecs on Web.",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "src",
+    "android/build.gradle",
+    "android/src/main",
+    "ios",
+    "plugin",
+    "app.plugin.js",
+    "react-native.config.js",
+    "UniversalVideoTrim.podspec",
+    "!**/__tests__"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "prepare": "npm run clean && tsc",
+    "prepublishOnly": "npm run typecheck && npm test && npm run prepare"
+  },
+  "keywords": [
+    "video-trim",
+    "video-trimmer",
+    "trim-video",
+    "video-cutter",
+    "video-editor",
+    "video-clip",
+    "frame-accurate",
+    "lossless",
+    "react-native",
+    "react-native-video-trim",
+    "android",
+    "ios",
+    "web",
+    "media3",
+    "transformer",
+    "avfoundation",
+    "webcodecs",
+    "ffmpeg",
+    "video-thumbnails",
+    "video-picker",
+    "save-to-gallery",
+    "share-video",
+    "typescript",
+    "turbomodule",
+    "fabric",
+    "new-architecture",
+    "zero-dependency",
+    "merge-videos",
+    "join-videos",
+    "video-url"
+  ],
+  "author": "Vasanthakumar A <2002vasanthakumar@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/vasanthakumar2k/universal-video-trim#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vasanthakumar2k/universal-video-trim.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vasanthakumar2k/universal-video-trim/issues"
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "^0.88.1",
+    "@react-native/jest-preset": "0.88.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "jest": "^30.0.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.79"
+  },
+  "jest": {
+    "preset": "@react-native/jest-preset",
+    "roots": [
+      "<rootDir>/src"
+    ]
+  },
+  "react-native": "src/index.ts",
+  "codegenConfig": {
+    "name": "UniversalVideoTrimSpec",
+    "type": "all",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.universalvideotrim"
+    },
+    "ios": {
+      "modulesProvider": {
+        "UniversalVideoTrim": "UniversalVideoTrim"
+      },
+      "componentProvider": {
+        "UniversalVideoTrimPlayerView": "UniversalVideoTrimPlayerView"
+      }
+    }
+  }
+}

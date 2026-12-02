@@ -1,0 +1,61 @@
+// universal-video-trim — React Native New Architecture library (TurboModule + Fabric view).
+// AGP, Kotlin and the React Native Gradle plugin come from the host app's build.
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'com.facebook.react'
+
+def media3Version = safeExtGet('universalVideoTrimMedia3Version', '1.11.1')
+
+android {
+  namespace 'com.universalvideotrim'
+  compileSdkVersion safeExtGet('compileSdkVersion', 36)
+
+  defaultConfig {
+    minSdkVersion safeExtGet('minSdkVersion', 24)
+    targetSdkVersion safeExtGet('targetSdkVersion', 36)
+  }
+
+  buildFeatures {
+    buildConfig false
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  sourceSets {
+    main {
+      java.srcDirs += ['build/generated/source/codegen/java']
+    }
+  }
+
+  lint {
+    abortOnError false
+  }
+}
+
+react {
+  jsRootDir = file('../src/')
+  libraryName = 'UniversalVideoTrimSpec'
+  codegenJavaPackageName = 'com.universalvideotrim'
+}
+
+repositories {
+  google()
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  implementation "androidx.media3:media3-transformer:${media3Version}"
+  implementation "androidx.media3:media3-effect:${media3Version}"
+  implementation "androidx.media3:media3-common:${media3Version}"
+  implementation "androidx.media3:media3-exoplayer:${media3Version}"
+  implementation 'androidx.core:core-ktx:1.13.1'
+}

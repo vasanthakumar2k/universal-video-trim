@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+  <cache-path name="universal_video_trim" path="UniversalVideoTrim/" />
+  <files-path name="universal_video_trim_files" path="." />
+  <cache-path name="universal_video_trim_cache" path="." />
+</paths>

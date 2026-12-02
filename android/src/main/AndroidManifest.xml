@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!--
+    WRITE_EXTERNAL_STORAGE (needed only to save to the gallery on Android 9 and below) is
+    intentionally NOT declared here: many apps and libraries already declare it with
+    their own maxSdkVersion, and two different values break the manifest merge.
+  -->
+  <application>
+    <provider
+      android:name="com.universalvideotrim.UniversalVideoTrimFileProvider"
+      android:authorities="${applicationId}.universalvideotrim.provider"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/universal_video_trim_file_paths" />
+    </provider>
+  </application>
+</manifest>
