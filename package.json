@@ -1,6 +1,6 @@
 {
   "name": "universal-video-trim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency, frame-accurate video trimmer & joiner for React Native (Android, iOS) and Web. Trim editor UI with native preview player, headless trim by timings, video URLs, merge many clips into one, picker, save to gallery, share and file utilities. Pure React Native New Architecture (TurboModule + Fabric): Media3 on Android, AVFoundation on iOS, WebCodecs on Web.",
   "main": "build/index.js",
   "types": "build/index.d.ts",

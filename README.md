@@ -37,7 +37,7 @@ cd ios && pod install
 
 ## Contents
 
-[Install](#install) · [Step-by-step guide](#step-by-step-guide) · [Full example screen](#full-example-screen) · [Quick start](#quick-start-editor-modal) · [Inline editor](#inline-editor) · [Headless trim](#headless-trim-timings-only) · [Video URLs](#video-urls) · [Join videos](#join-videos-into-one) · [Video player](#video-player) · [Quality modes](#quality-modes) · [Pick, save & share](#pick-save--share) · [File utilities](#file-utilities) · [Web](#web) · [API](#api) · [Editor props](#editor-props) · [Platform support](#platform-support) · [Good to know](#good-to-know)
+[Install](#install) · [Version support](#version-support) · [Step-by-step guide](#step-by-step-guide) · [Full example screen](#full-example-screen) · [Quick start](#quick-start-editor-modal) · [Inline editor](#inline-editor) · [Headless trim](#headless-trim-timings-only) · [Video URLs](#video-urls) · [Join videos](#join-videos-into-one) · [Video player](#video-player) · [Quality modes](#quality-modes) · [Pick, save & share](#pick-save--share) · [File utilities](#file-utilities) · [Web](#web) · [API](#api) · [Editor props](#editor-props) · [Platform support](#platform-support) · [Good to know](#good-to-know)
 
 ---
 
@@ -78,6 +78,44 @@ You can optionally add the plugin to `app.json` to write the iOS permission text
   }
 }
 ```
+
+---
+
+## Version support
+
+This package has native code (Android and iOS) and needs the React Native New Architecture. Minimum = oldest setup that works. Maximum = the setup it is built and tested with.
+
+| Tool / Platform | Minimum (basic support) | Maximum (latest tested) |
+| --- | --- | --- |
+| React | 19.0.0 (as shipped with RN 0.79) | 19.3.0 |
+| React Native | 0.79.0 (New Architecture required) | 0.88.1 |
+| Node.js | 18 LTS | 22.13+ (RN 0.88 requires `^22.13.0 \|\| ^24.3.0 \|\| >=26.0.0`) |
+| npm | 9.x | 10.9+ (bundled with Node 22.13) |
+| nvm (Node Version Manager) | any — e.g. `nvm install 18` | any — `nvm install 22.13.0` or newer |
+| Expo (optional, development build only) | SDK 53 (RN 0.79); not Expo Go | latest SDK that ships the RN versions above |
+| TypeScript (optional) | 5.0 | 6.0.3 |
+| JDK | 17 | 17 |
+| Gradle | 8.13 (RN 0.79) | 9.4.1 |
+| Android Gradle Plugin | 8.8.x (RN 0.79) | 9.2.1 |
+| Kotlin | 2.0.x (RN 0.79) | 2.2.0 |
+| Android `minSdkVersion` | 24 | 24 |
+| Android `compileSdkVersion` / `targetSdkVersion` | 35 / 35 (RN 0.79) | 37 / 36 |
+| AndroidX Media3 | 1.11.1 (default, overridable with `universalVideoTrimMedia3Version`) | 1.11.1 |
+| iOS deployment target | 15.1 | 15.1 |
+| Swift | 5.9 | 5.9 or newer |
+| Xcode | 16.1 | 16.1 or newer |
+| CocoaPods | 1.15 | latest |
+| Web browsers (WebCodecs) | Chrome / Edge 94+, Safari 16.4+, Firefox 130+ | latest |
+
+Use nvm to switch Node versions per project:
+
+```sh
+nvm install 22.13.0
+nvm use 22.13.0
+node -v && npm -v
+```
+
+> The React Native, Node, Gradle, SDK and Xcode maximums are read from React Native 0.88.1. The package's own limits are the minSdk 24, iOS 15.1, JDK 17, Swift 5.9 and Media3 values. For the exact numbers for your RN version, check the [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/).
 
 ---
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Docs: added a Version support table (React, React Native, Node, npm, nvm, JDK, Gradle, SDK, Media3, iOS and Xcode minimum and maximum versions).
+
 ## 1.0.0 (2026-12-02)
 
 **Zero dependencies.** The only peers are `react` and `react-native`.
